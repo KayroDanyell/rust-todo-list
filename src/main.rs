@@ -1,23 +1,10 @@
 mod Task;
 
-use std::fmt;
+
 use std::fmt::Debug;
 use std::io;
 fn main() {
     println!("Hello, world!");
-
-    struct Task {
-        code : i16 ,
-        name: String,
-    }
-    impl Debug for Task {
-        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("Task")
-                .field("code", &self.code)
-                .field("name", &self.name)
-                .finish()
-        }
-    }
 
     let mut tasks: Vec<Task> = Vec::new();
     loop{
@@ -36,7 +23,7 @@ fn main() {
         if line.trim() == "exit" {
             break;
         }
-
+        
         tasks.push(task);
         println!("tasks are: {:?}", &tasks);
         
